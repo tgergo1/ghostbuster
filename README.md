@@ -42,8 +42,16 @@ Ghost Font hides text in a single static frame by compositing two moving stipple
 
 ## Visual Examples
 
+### Moving Ghost Font (`TEST 123`)
+Even as the stippled texture scrolls at `120 px/s` and a horizontal tile seam drifts across the top, every frame is independently decoded and restored to solid typography:
+
+![Moving Ghost Font TEST 123 demo](assets/moving_test_123.gif)
+
+### Single-Frame Comparisons
+
 | Input Frame | Narrow-Blob Overlay | `GhostRestoreUNet` v3 Output | Tesseract / Apple Vision OCR |
 |---|---|---|---|
+| ![GHOST BUSTER raw](samples/ghost_buster.png) | ![GHOST BUSTER overlay](samples/out_ghost_buster_overlay.png) | ![GHOST BUSTER restored](samples/restored_ghost_buster.png) | **`GHOST` / `BUSTER`** |
 | ![HELLO HUMAN raw](samples/hello_human.png) | ![HELLO HUMAN overlay](samples/out_hello_human_overlay.png) | ![HELLO HUMAN restored](samples/restored_hello_human.png) | **`HELLO` / `HUMAN`** |
 | ![TEST 123 raw](samples/test_123.png) | ![TEST 123 overlay](samples/out_test_123_overlay.png) | ![TEST 123 restored](samples/restored_test_123.png) | **`TEST` / `123`** |
 | **1.5× Rescaled Screenshot** *(FFT auto-scaled)* | — | ![1.5x restored](samples/restored_1p5x.png) | **`HELLO` / `HUMAN`** |
