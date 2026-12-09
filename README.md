@@ -1,6 +1,16 @@
-# ghost-detect
+# Ghost Buster
 
-Detects hidden text in paused [Ghost Font](https://www.mixfont.com/ghost-font) images or single video frames by isolating the narrow, clipped boundary blobs along the letter outlines.
+Detects, reconstructs, and reads hidden text from paused [Ghost Font](https://www.mixfont.com/ghost-font) images or single video frames.
+
+### Quick Start
+
+```bash
+# Reconstruct solid black-on-white text and read it with Tesseract (default)
+uv run ghostbuster samples/hello_human.png -o restored.png
+
+# Use macOS Apple Vision instead of Tesseract
+uv run ghostbuster samples/hello_human.png --engine vision
+```
 
 ## Why it works
 
